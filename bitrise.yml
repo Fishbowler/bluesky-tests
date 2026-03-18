@@ -14,7 +14,7 @@ workflows:
         inputs:
         - source: https://github.com/bluesky-social/social-app/releases/download/1.108.0/Bluesky-1.108.0.apk
         - destination: "./Bluesky.apk"
-    - git::https://github.com/mobile-dev-inc/bitrise-step-maestro-cloud-upload.git@main:
+    - git::https://github.com/mobile-dev-inc/bitrise-step-maestro-cloud-upload.git@outputs:
         inputs:
         - api_key: "$CLOUD_API_KEY"
         - app_file: Bluesky.apk
@@ -23,6 +23,18 @@ workflows:
         - upload_name: Bitrise Upload
         - android_api_level: '34'
         - include_tags: smoke
+    - script@1:
+        inputs:
+        - content: >-
+            #!/usr/bin/env bash
+
+            # fail if any commands fails
+
+            set -exo pipefail
+
+            echo $MAESTRO_CLOUD_APP_BINARY_ID
+
+            echo $MAESTRO_CLOUD_RUN_URL
     triggers:
       push:
       - branch: main
